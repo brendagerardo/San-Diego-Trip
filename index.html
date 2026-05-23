@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>San Diego · Rock 'n' Roll Marathon 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f9;
+  --white: #ffffff;
+  --ocean: #2a7bb5;
+  --ocean-dark: #1d5a87;
+  --ocean-light: #e8f2fb;
+  --plum: #6b4a9e;
+  --plum-dark: #4e3475;
+  --plum-light: #f0ebf8;
+  --coral: #e05c3a;
+  --coral-light: #fdf0ec;
+  --gold: #b8861a;
+  --gold-light: #fdf5e6;
+  --sage: #3a8c5c;
+  --sage-light: #eaf5ef;
+  --pink: #c0527a;
+  --pink-light: #fceef4;
+  --ink: #1a1c2e;
+  --muted: #6b7280;
+  --dimmer: #9ca3af;
+  --border: #e5e7eb;
+  --border2: #d1d5db;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  position:relative;
+  padding:52px 22px 36px;
+  background: linear-gradient(135deg, #1d3a6e 0%, #2a5298 40%, #6b4a9e 100%);
+  overflow:hidden;
+}
+.g1 { position:absolute; width:280px; height:280px; border-radius:50%; background:rgba(255,255,255,0.06); top:-80px; right:-60px; pointer-events:none; }
+.g2 { position:absolute; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,0.04); bottom:-40px; left:-30px; pointer-events:none; }
+.hero-eye { font-size:10px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.hero-eye::before { content:''; width:24px; height:1px; background:rgba(255,255,255,0.4); }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size:50px; font-weight:300; line-height:1.05; color:white; margin-bottom:4px; }
+.hero-title em { font-style:italic; color:#a8d4f5; }
+.hero-sub { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:300; font-style:italic; color:rgba(255,255,255,0.55); margin-bottom:26px; }
+.chips { display:flex; flex-wrap:wrap; gap:7px; }
+.chip { font-size:11px; padding:5px 12px; border-radius:20px; background:rgba(255,255,255,0.12); border:0.5px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.8); }
+.chip.ok { background:rgba(123,196,154,0.25); border-color:rgba(123,196,154,0.4); color:#c8f0d8; }
+
+/* TABS */
+.tabs { display:flex; overflow-x:auto; background:var(--white); border-bottom:1px solid var(--border); scrollbar-width:none; -webkit-overflow-scrolling:touch; position:sticky; top:0; z-index:100; box-shadow:0 1px 8px rgba(0,0,0,0.07); }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex-shrink:0; padding:13px 17px 11px; font-size:11px; font-weight:500; color:var(--muted); border-bottom:2px solid transparent; cursor:pointer; background:none; border-top:none; border-left:none; border-right:none; white-space:nowrap; text-align:center; transition:all 0.2s; }
+.tab-day { font-size:10px; font-weight:400; display:block; margin-bottom:1px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.7; }
+.tab.active { color:var(--ocean); border-bottom-color:var(--ocean); }
+
+/* PANELS */
+.content { padding-bottom:60px; }
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* DAY INTRO */
+.day-intro { padding:20px 20px 14px; border-bottom:1px solid var(--border); background:var(--white); }
+.day-badge { display:inline-flex; align-items:center; font-size:10px; font-weight:500; padding:3px 10px; border-radius:20px; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em; }
+.bv { background:var(--ocean-light); color:var(--ocean-dark); }
+.bs { background:var(--sage-light); color:var(--sage); }
+.bd { background:var(--coral-light); color:var(--coral); }
+.bl { background:var(--plum-light); color:var(--plum); }
+.day-title { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:var(--ink); }
+
+/* EVENTS */
+.events { padding:4px 16px; background:var(--white); }
+.ev { display:grid; grid-template-columns:54px 9px 1fr auto; gap:0 11px; padding:13px 0; border-bottom:1px solid var(--border); align-items:start; }
+.ev:last-child { border-bottom:none; }
+.ev.hl { background:linear-gradient(90deg, #fdf3f0 0%, transparent 100%); margin:0 -16px; padding:13px 16px; border-left:3px solid var(--coral); }
+.etime { font-size:11px; color:var(--muted); padding-top:2px; font-variant-numeric:tabular-nums; }
+.dot { width:9px; height:9px; border-radius:50%; margin-top:3px; flex-shrink:0; }
+.do { background:var(--ocean); }
+.dc { background:var(--coral); }
+.dg { background:var(--gold); }
+.ds { background:var(--sage); }
+.dp { background:var(--plum); }
+.dk { background:var(--pink); }
+.dm { background:#9ca3af; }
+.ebody { min-width:0; }
+.ename { font-size:13px; font-weight:500; color:var(--ink); margin-bottom:2px; line-height:1.3; }
+.eaddr { font-size:11px; color:var(--muted); margin-bottom:2px; line-height:1.4; }
+.enote { font-size:11px; color:var(--dimmer); line-height:1.55; }
+.etags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.etag { font-size:10px; padding:2px 8px; border-radius:20px; font-weight:500; }
+.er { background:var(--coral-light); color:var(--coral); }
+.ec { background:var(--sage-light); color:var(--sage); }
+.eb { background:var(--bg); color:var(--muted); }
+.ep { background:var(--plum-light); color:var(--plum); }
+.mapbtn { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:500; color:var(--ocean); background:var(--ocean-light); border:none; border-radius:20px; padding:5px 11px; cursor:pointer; text-decoration:none; margin-top:7px; }
+.eprice { font-size:12px; font-weight:500; color:var(--ink); text-align:right; white-space:nowrap; min-width:46px; padding-top:2px; flex-shrink:0; }
+.eprice.free { color:var(--sage); }
+.esub { font-size:10px; color:var(--dimmer); text-align:right; margin-top:1px; }
+
+/* SECTION LABEL */
+.slabel { font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); padding:18px 20px 8px; }
+
+/* INFO CARDS */
+.icard { margin:0 16px 12px; background:var(--white); border-radius:14px; border:1px solid var(--border); overflow:hidden; }
+.icard-title { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; padding:11px 16px 9px; border-bottom:1px solid var(--border); }
+.t-sage { color:var(--sage); }
+.t-gold { color:var(--gold); }
+.t-ocean { color:var(--ocean); }
+.irow { display:flex; justify-content:space-between; align-items:flex-start; padding:9px 16px; border-bottom:1px solid var(--border); gap:12px; }
+.irow:last-child { border-bottom:none; }
+.il { color:var(--muted); font-size:12px; font-weight:300; flex-shrink:0; }
+.iv { font-weight:400; color:var(--ink); text-align:right; font-size:12px; }
+.pitem { display:flex; align-items:center; gap:10px; padding:9px 16px; border-bottom:1px solid var(--border); }
+.pitem:last-child { border-bottom:none; }
+.pdot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+.pname { font-weight:500; color:var(--ink); flex:1; font-size:13px; }
+.pwhen { font-size:11px; color:var(--muted); }
+
+/* BUDGET TOTAL */
+.btotal { display:flex; justify-content:space-between; align-items:center; padding:16px; background:linear-gradient(135deg, var(--ocean-light), var(--plum-light)); border-top:1px solid var(--border2); }
+.btlabel { font-size:13px; color:var(--muted); }
+.btval { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:400; color:var(--ink); }
+.bnote { font-size:11px; color:var(--dimmer); padding:10px 16px 14px; line-height:1.6; border-top:1px solid var(--border); }
+
+/* SPACER */
+.spacer { height:20px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="g1"></div><div class="g2"></div>
+  <p class="hero-eye">Rock 'n' Roll Marathon 2026</p>
+  <h1 class="hero-title">San <em>Diego</em></h1>
+  <p class="hero-sub">29 mayo – 1 junio · Bren + primas · 4 personas</p>
+  <div class="chips">
+    <span class="chip ok">WN696 · B7KX29</span>
+    <span class="chip ok">Westgate · 73365882383066</span>
+    <span class="chip">Regreso #4105 · 1 jun</span>
+    <span class="chip">Carro · Aeropuerto SAN · lunes</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-id="vie" onclick="show('vie',this)"><span class="tab-day">Vie 29</span>Llegada</button>
+  <button class="tab" data-id="sab" onclick="show('sab',this)"><span class="tab-day">Sáb 30</span>Bib + LI</button>
+  <button class="tab" data-id="dom" onclick="show('dom',this)"><span class="tab-day">Dom 31</span>Maratón</button>
+  <button class="tab" data-id="lun" onclick="show('lun',this)"><span class="tab-day">Lun 1 Jun</span>Iconic Views</button>
+  <button class="tab" data-id="res" onclick="show('res',this)"><span class="tab-day">Resumen</span>Gastos</button>
+</div>
+
+<div class="content">
+
+<!-- VIERNES -->
+<div class="panel active" id="p-vie">
+  <div class="day-intro">
+    <div class="day-badge bv">Viernes 29 de mayo</div>
+    <p class="day-title">Llegada a San Diego</p>
+  </div>
+  <div class="events">
+    <div class="ev">
+      <span class="etime">8:50 pm</span><div class="dot do"></div>
+      <div class="ebody">
+        <p class="ename">Vuelo PHX → SAN · Southwest WN696</p>
+        <p class="eaddr">Phoenix Sky Harbor → San Diego International</p>
+        <p class="enote">Conf. B7KX29 · llega 10:00pm · 1h 10m</p>
+        <div class="etags"><span class="etag ec">✅ confirmado</span></div>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">10:30 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Check-in · The Westgate Hotel</p>
+        <p class="eaddr">1055 Second Ave, San Diego CA 92101</p>
+        <p class="enote">Tel: +1 619-238-1818 · Conf. 73365882383066 · 3 noches</p>
+        <div class="etags"><span class="etag ec">✅ confirmado</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=The+Westgate+Hotel&address=1055+Second+Ave+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$205</span><p class="esub">p/p · 3 noches</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">11:00 pm</span><div class="dot dp"></div>
+      <div class="ebody">
+        <p class="ename">Prohibition Lounge</p>
+        <p class="eaddr">548 Fifth Ave, San Diego CA 92101</p>
+        <p class="enote">Speakeasy escondido · jazz en vivo · 5 min caminando · hasta 1:30am</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Prohibition+Lounge+San+Diego&address=548+Fifth+Ave+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$15–20</span><p class="esub">p/drink</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SÁBADO -->
+<div class="panel" id="p-sab">
+  <div class="day-intro">
+    <div class="day-badge bs">Sábado 30 de mayo</div>
+    <p class="day-title">Bib Pickup + Balboa Park + Little Italy</p>
+  </div>
+  <div class="events">
+    <div class="ev">
+      <span class="etime">9:00 am</span><div class="dot dc"></div>
+      <div class="ebody">
+        <p class="ename">Bib Pickup · Convention Center</p>
+        <p class="eaddr">111 W Harbor Dr, San Diego CA 92101</p>
+        <p class="enote">Halls FGH · lleva ID oficial · 10 min caminando del hotel</p>
+        <div class="etags"><span class="etag eb">llevar ID oficial</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=San+Diego+Convention+Center&address=111+W+Harbor+Dr+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice free">Gratis</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">10:30 am</span><div class="dot dg"></div>
+      <div class="ebody">
+        <p class="ename">Brunch · Richard Walker's Pancake House</p>
+        <p class="eaddr">520 Front St, San Diego CA 92101</p>
+        <p class="enote">Sin reservación · llegar temprano · German pancakes legendarios</p>
+        <div class="etags"><span class="etag eb">sin reservación · llegar temprano</span></div>
+        <p class="enote" style="margin-top:5px">Plan B: Hash House A Go Go · 756 Fifth Ave (abre 9am)</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Richard+Walker%27s+Pancake+House&address=520+Front+St+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$20–25</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">12:00 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Balboa Park · El Prado + Museum of Us</p>
+        <p class="eaddr">1350 El Prado, San Diego CA 92101</p>
+        <p class="enote">Caminar El Prado · arquitectura española · California Tower · Museum of Us ~1.5 hrs</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Museum+of+Us+Balboa+Park&address=1350+El+Prado+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">~$18</span><p class="esub">p/p museo</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">2:30 pm</span><div class="dot do"></div>
+      <div class="ebody">
+        <p class="ename">Explorar Little Italy</p>
+        <p class="eaddr">India St & Date St, San Diego CA 92101</p>
+        <p class="enote">Murales · Mercato · tiendas · vibra del barrio</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Little+Italy+San+Diego&address=India+St+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice free">Gratis</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">7:00 pm</span><div class="dot dg"></div>
+      <div class="ebody">
+        <p class="ename">Cena · Café Sevilla</p>
+        <p class="eaddr">353 Fifth Ave, San Diego CA 92101</p>
+        <p class="enote">Tapas españolas · paella · guitarristas flamencos desde 8:30pm · Tel: 619-233-5979</p>
+        <div class="etags"><span class="etag ec">✅ cena reservada</span><span class="etag ep">show flamenco · por decidir</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Cafe+Sevilla+San+Diego&address=353+Fifth+Ave+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$50–70</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">9:00 pm</span><div class="dot dp"></div>
+      <div class="ebody">
+        <p class="ename">Bren duerme — primas se quedan en Café Sevilla</p>
+        <p class="eaddr">353 Fifth Ave, Gaslamp Quarter</p>
+        <p class="enote">Música en vivo · flamenco · salsa · hasta 2:00am</p>
+      </div>
+      <div><span class="eprice">$15–25</span><p class="esub">p/drink</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOMINGO -->
+<div class="panel" id="p-dom">
+  <div class="day-intro">
+    <div class="day-badge bd">Domingo 31 de mayo</div>
+    <p class="day-title">Race Day + Celebración en la Playa</p>
+  </div>
+  <div class="events">
+    <div class="ev">
+      <span class="etime">5:00 am</span><div class="dot dg"></div>
+      <div class="ebody">
+        <p class="ename">Despertar · desayuno ligero</p>
+        <p class="eaddr">The Westgate Hotel · 1055 Second Ave</p>
+        <p class="enote">Plátano, avena · nada pesado antes del maratón</p>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">5:30 am</span><div class="dot dm"></div>
+      <div class="ebody">
+        <p class="ename">Uber a Balboa Park · corral de salida</p>
+        <p class="eaddr">1549 El Prado, San Diego CA 92101</p>
+        <p class="enote">~10 min · llegar al corral con tiempo</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Balboa+Park+San+Diego&address=1549+El+Prado+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">~$12</span></div>
+    </div>
+    <div class="ev hl">
+      <span class="etime">6:15 am</span><div class="dot dc"></div>
+      <div class="ebody">
+        <p class="ename">Arranca el Maratón 🏁</p>
+        <p class="eaddr">Salida: Balboa Park → Meta: Waterfront Park</p>
+        <p class="enote">26.2 millas · estimado 4–5 hrs · primas esperan en la meta · ¡tú puedes Bren! 💪</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Waterfront+Park+San+Diego&address=1600+Pacific+Hwy+San+Diego+CA+92101">📍 Meta en Maps</a>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">~11:00 am</span><div class="dot dc"></div>
+      <div class="ebody">
+        <p class="ename">Meta · Waterfront Park 🏅</p>
+        <p class="eaddr">1600 Pacific Hwy, San Diego CA 92101</p>
+        <p class="enote">Medalla · fotos · 0.4 millas caminando al Westgate</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Waterfront+Park+San+Diego&address=1600+Pacific+Hwy+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">12:00 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Regreso al hotel · baño largo merecido 🚿</p>
+        <p class="eaddr">The Westgate Hotel · 1055 Second Ave</p>
+        <p class="enote">Pide late checkout al hacer check-in el sábado</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=The+Westgate+Hotel&address=1055+Second+Ave+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">2:30 pm</span><div class="dot do"></div>
+      <div class="ebody">
+        <p class="ename">Celebración · PB Shore Club 🎉</p>
+        <p class="eaddr">4343 Ocean Blvd, San Diego CA 92109</p>
+        <p class="enote">Frente al mar · Pacific Beach · come antes de los drinks · ~20 min Uber</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=PB+Shore+Club&address=4343+Ocean+Blvd+San+Diego+CA+92109">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$50–70</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">6:00 pm</span><div class="dot dk"></div>
+      <div class="ebody">
+        <p class="ename">Sunset · Lahaina Beach House 🌅</p>
+        <p class="eaddr">710 Oliver Ave, San Diego CA 92109</p>
+        <p class="enote">Pacific Beach · ambiente relajado · ver el atardecer</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Lahaina+Beach+House+San+Diego&address=710+Oliver+Ave+San+Diego+CA+92109">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$15–25</span><p class="esub">p/drink</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">8:30 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Regreso al hotel · a descansar 😴</p>
+        <p class="eaddr">The Westgate Hotel · 1055 Second Ave</p>
+        <p class="enote">Uber de regreso · piernas arriba y a dormir bien</p>
+      </div>
+      <div><span class="eprice">~$20</span><p class="esub">Uber</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- LUNES -->
+<div class="panel" id="p-lun">
+  <div class="day-intro">
+    <div class="day-badge bl">Lunes 1 de junio</div>
+    <p class="day-title">Iconic Views + Regreso a Phoenix</p>
+  </div>
+  <div class="events">
+    <div class="ev">
+      <span class="etime">9:30 am</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Check-out · maletas al carro</p>
+        <p class="eaddr">The Westgate Hotel · 1055 Second Ave</p>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">10:00 am</span><div class="dot dg"></div>
+      <div class="ebody">
+        <p class="ename">Desayuno · Cocina 35</p>
+        <p class="eaddr">1435 Sixth Ave, San Diego CA 92101</p>
+        <p class="enote">Los mejores chilaquiles de San Diego · abre 8am</p>
+        <div class="etags"><span class="etag ec">✅ reservación confirmada</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Cocina+35+San+Diego&address=1435+Sixth+Ave+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$20–25</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">11:30 am</span><div class="dot dm"></div>
+      <div class="ebody">
+        <p class="ename">Recoger carro · Aeropuerto SAN</p>
+        <p class="eaddr">3355 Admiral Boland Way, San Diego CA 92101</p>
+        <p class="enote">Rental Car Center · shuttle gratuito desde terminales · devolver aquí al finalizar</p>
+        <div class="etags"><span class="etag er">reservar online</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=San+Diego+Airport+Rental+Car+Center&address=3355+Admiral+Boland+Way+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$60–90</span><p class="esub">total</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">12:30 pm</span><div class="dot do"></div>
+      <div class="ebody">
+        <p class="ename">Unconditional Surrender 💏</p>
+        <p class="eaddr">910 N Harbor Dr, San Diego CA 92101</p>
+        <p class="enote">La estatua del marinero y la enfermera · foto icónica de SD</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Unconditional+Surrender+Statue+San+Diego&address=910+N+Harbor+Dr+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice free">Gratis</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">1:00 pm</span><div class="dot dp"></div>
+      <div class="ebody">
+        <p class="ename">USS Midway Museum ⚓</p>
+        <p class="eaddr">910 N Harbor Dr, San Diego CA 92101</p>
+        <p class="enote">Portaaviones histórico · ~1.5 hrs · comprar tickets online · estacionamiento ~$20</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=USS+Midway+Museum&address=910+N+Harbor+Dr+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$26</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">2:30 pm</span><div class="dot dc"></div>
+      <div class="ebody">
+        <p class="ename">Sunset Cliffs Natural Park 🪨</p>
+        <p class="eaddr">Sunset Cliffs Blvd, San Diego CA 92107</p>
+        <p class="enote">Point Loma · acantilados sobre el Pacífico · fotos espectaculares</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=Sunset+Cliffs+Natural+Park&address=Sunset+Cliffs+Blvd+San+Diego+CA+92107">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice free">Gratis</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">3:15 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">La Jolla Cove 🦭</p>
+        <p class="eaddr">1100 Coast Blvd, La Jolla CA 92037</p>
+        <p class="enote">Lobos marinos · agua turquesa · acantilados · estacionamiento en calle</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=La+Jolla+Cove&address=1100+Coast+Blvd+La+Jolla+CA+92037">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice free">Gratis</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">4:00 pm</span><div class="dot ds"></div>
+      <div class="ebody">
+        <p class="ename">Almuerzo · La Jollita 🌊</p>
+        <p class="eaddr">1251 Prospect St, La Jolla CA 92037</p>
+        <p class="enote">Mariscos mexicanos · taco gobernador · grupo Los Arcos</p>
+        <div class="etags"><span class="etag ec">✅ reservación confirmada</span></div>
+        <a class="mapbtn" href="https://maps.apple.com/?q=La+Jollita+Restaurant+La+Jolla&address=1251+Prospect+St+La+Jolla+CA+92037">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">$50–70</span><p class="esub">p/p</p></div>
+    </div>
+    <div class="ev">
+      <span class="etime">6:30 pm</span><div class="dot do"></div>
+      <div class="ebody">
+        <p class="ename">Aeropuerto SAN · devolver carro ✈️</p>
+        <p class="eaddr">3355 Admiral Boland Way, San Diego CA 92101</p>
+        <p class="enote">Devolver carro · check-in aeropuerto · vuelo 8:45pm</p>
+        <a class="mapbtn" href="https://maps.apple.com/?q=San+Diego+International+Airport&address=3355+Admiral+Boland+Way+San+Diego+CA+92101">📍 Ver en Maps</a>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+    <div class="ev">
+      <span class="etime">8:45 pm</span><div class="dot dc"></div>
+      <div class="ebody">
+        <p class="ename">Vuelo SAN → PHX · #4105</p>
+        <p class="eaddr">San Diego Intl → Phoenix Sky Harbor</p>
+        <p class="enote">Llegada PHX 10:05pm · ¡hasta la próxima San Diego! 🏠</p>
+        <div class="etags"><span class="etag ec">✅ confirmado</span></div>
+      </div>
+      <div><span class="eprice">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<div class="panel" id="p-res">
+  <div class="day-intro">
+    <div class="day-badge bl">Resumen</div>
+    <p class="day-title">Confirmaciones y Gastos</p>
+  </div>
+
+  <p class="slabel">Confirmaciones</p>
+  <div class="icard">
+    <div class="icard-title t-sage">✅ Confirmado</div>
+    <div class="irow"><span class="il">Vuelo ida</span><span class="iv">Southwest WN696 · B7KX29 · 29 mayo 8:50pm</span></div>
+    <div class="irow"><span class="il">Hotel Westgate</span><span class="iv">73365882383066 · 3 noches · $820 total</span></div>
+    <div class="irow"><span class="il">Café Sevilla · cena</span><span class="iv">Sáb 7:00pm · 353 Fifth Ave</span></div>
+    <div class="irow"><span class="il">Cocina 35 · desayuno</span><span class="iv">Lun 10:00am · 1435 Sixth Ave</span></div>
+    <div class="irow"><span class="il">La Jollita · almuerzo</span><span class="iv">Lun 4:00pm · 1251 Prospect St</span></div>
+    <div class="irow"><span class="il">Vuelo regreso</span><span class="iv">#4105 · SAN→PHX · 1 jun 8:45pm</span></div>
+  </div>
+
+  <p class="slabel">Pendiente</p>
+  <div class="icard">
+    <div class="icard-title t-gold">⏳ Por resolver</div>
+    <div class="pitem"><div class="pdot"></div><span class="pname">Carro · Aeropuerto SAN</span><span class="pwhen">Lun 11:30am</span></div>
+    <div class="pitem"><div class="pdot"></div><span class="pname">Café Sevilla · show flamenco</span><span class="pwhen">Sáb · por decidir</span></div>
+  </div>
+
+  <p class="slabel">Gastos estimados · por persona · 4 personas</p>
+  <div class="icard">
+    <div class="icard-title t-ocean">💰 Desglose</div>
+    <div class="irow"><span class="il">Hotel Westgate ($820 ÷ 4)</span><span class="iv">$205</span></div>
+    <div class="irow"><span class="il">Museum of Us · Balboa Park</span><span class="iv">~$18</span></div>
+    <div class="irow"><span class="il">USS Midway Museum</span><span class="iv">$26</span></div>
+    <div class="irow"><span class="il">Carro 1 día + estacionamiento (÷ 4)</span><span class="iv">~$25–40</span></div>
+    <div class="irow"><span class="il">Ubers (vie–dom)</span><span class="iv">~$15–20</span></div>
+    <div class="irow"><span class="il">Brunch · Richard Walker's</span><span class="iv">$20–25</span></div>
+    <div class="irow"><span class="il">Cena · Café Sevilla</span><span class="iv">$50–70</span></div>
+    <div class="irow"><span class="il">Pacific Beach · domingo</span><span class="iv">$65–95</span></div>
+    <div class="irow"><span class="il">Desayuno · Cocina 35</span><span class="iv">$20–25</span></div>
+    <div class="irow"><span class="il">Almuerzo · La Jollita</span><span class="iv">$50–70</span></div>
+    <div class="irow"><span class="il">Drinks viernes + sábado</span><span class="iv">$30–50</span></div>
+    <div class="btotal">
+      <span class="btlabel">Total estimado por persona</span>
+      <span class="btval">$524–644</span>
+    </div>
+    <p class="bnote">Sin contar vuelos · Propinas ~18–20% no incluidas · Comprar tickets Midway online para ahorrar hasta 10%</p>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+</div>
+<script>
+function show(id, btn) {
+  var panels = document.getElementsByClassName('panel');
+  for (var i = 0; i < panels.length; i++) {
+    panels[i].classList.remove('active');
+  }
+  var tabs = document.getElementsByClassName('tab');
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].classList.remove('active');
+  }
+  var target = document.getElementById('p-' + id);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  try { window.scrollTo(0, 0); } catch(e) {}
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var tabs = document.getElementsByClassName('tab');
+  for (var i = 0; i < tabs.length; i++) {
+    (function(tab) {
+      var id = tab.getAttribute('data-id');
+      tab.addEventListener('click', function() { show(id, tab); });
+    })(tabs[i]);
+  }
+});
+</script>
+</body>
+</html>
